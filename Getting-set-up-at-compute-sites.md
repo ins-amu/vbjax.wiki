@@ -1,0 +1,35 @@
+# CSCS Piz Daint
+Useful modules
+```
+module load daint-gpu
+module load cudatoolkit/11.2.0_3.39-2.1__gf93aa1c
+module load TensorFlow
+```
+then install in some Python environment; the default works fine
+```
+pip3 install "jax[cuda]==0.3.8" -f https://storage.googleapis.com/jax-releases/jax_cuda_releases.html
+pip3 install "jaxlib==0.3.8+cuda11.cudnn805" -U -f https://storage.googleapis.com/jax-releases/jax_cuda_releases.html
+```
+
+# JSC JUSUF
+A nice module is available to get CUDA libs
+```
+module load cuDNN/8.6.0.163-CUDA-11.7
+```
+then you might set up a conda env,
+```
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+bash Miniconda3-latest-Linux-x86_64.sh -b -p ~/conda
+. ~/conda/bin/activate
+conda create -n jax python=3.9 numpy scipy
+source activate jax
+```
+once you have an env, install the CUDA-enabled JAX
+```
+pip3 install --upgrade "jax[cuda]" -f https://storage.googleapis.com/jax-releases/jax_cuda_releases.html
+```
+and check it works
+```
+(jax) [woodman1@jsfl02 ~]$ srun -A icei-hbp-2021-0002 -p develgpus --pty python3 -c 'import jax.numpy as np ; print(np.zeros(32).device())'
+gpu:0
+```
