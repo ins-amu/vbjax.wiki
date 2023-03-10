@@ -4,6 +4,10 @@ This is just a test of putting notebooks in the wiki.  It seems to work fine wit
 - use `jupyter nbconvert foo-bar.ipynb --to markdown` and `git add` files
 - link to page with just `[Foo bar](foo-bar)` i.e. no extension
 
+Links between notebooks should work once notebooks lowered to Markdown, e.g.
+
+- [Test nb links](test-nb-links)
+
 # Getting set up
 
 
