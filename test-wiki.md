@@ -1,6 +1,10 @@
-# Test wiki page
+This is just a test of putting notebooks in the wiki.  It seems to work fine with the conventions 
 
-## Getting set up
+- use `foo-bar.ipynb` style title to get page named "foo bar"
+- use `jupyter nbconvert foo-bar.ipynb --to markdown` and `git add` files
+- link to page with just `[Foo bar](foo-bar)` i.e. no extension
+
+# Getting set up
 
 
 ```python
