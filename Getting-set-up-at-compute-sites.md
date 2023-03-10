@@ -33,3 +33,9 @@ and check it works
 (jax) [woodman1@jsfl02 ~]$ srun -A icei-hbp-2021-0002 -p develgpus --pty python3 -c 'import jax.numpy as np ; print(np.zeros(32).device())'
 gpu:0
 ```
+
+# CEA
+
+No internet access from head node means all wheels have to be rsync'd over, or using a Docker image and then importing with `pcocc`.
+
+*To be written*
