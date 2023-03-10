@@ -18,7 +18,7 @@ import jax.numpy as np
     Populating the interactive namespace from numpy and matplotlib
 
 
-## Timing & random numbers
+# Timing & random numbers
 
 
 ```python
@@ -35,7 +35,7 @@ keys = jax.random.split(key, jax.local_device_count())
     3.64 ms ± 278 µs per loop (mean ± std. dev. of 7 runs, 100 loops each)
 
 
-## A figure
+# A figure
 
 
 ```python
@@ -55,7 +55,7 @@ plot(jax.random.normal(key, shape=(512,)))
     
 
 
-## An equation
+# An equation
 With generalized neural masses, we wish to estimate an arbitrary $f$ for the equation,
 
 $\dot{\xi} = f(\xi)$
