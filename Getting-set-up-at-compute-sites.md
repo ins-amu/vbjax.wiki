@@ -22,7 +22,7 @@ $ srun -p debug -A ich042 -C gpu --pty sarus run ghcr.io/ins-amu/vbjax:main pyth
 ...
 gpu:0
 ```
-```
+
 
 # JSC JUSUF
 A nice module is available to get CUDA libs
