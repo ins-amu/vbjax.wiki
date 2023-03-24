@@ -10,6 +10,19 @@ then install in some Python environment; the default works fine
 pip3 install "jax[cuda]==0.3.8" -f https://storage.googleapis.com/jax-releases/jax_cuda_releases.html
 pip3 install "jaxlib==0.3.8+cuda11.cudnn805" -U -f https://storage.googleapis.com/jax-releases/jax_cuda_releases.html
 ```
+This provides an older version of JAX unfortunately. 
+
+The Sarus runtime can be used to make use of latest versions of vbjax and jax:
+```
+$ module load daint-gpu
+$ module load sarus
+$ sarus pull ghcr.io/ins-amu/vbjax:main
+...
+$ srun -p debug -A ich042 -C gpu --pty sarus run ghcr.io/ins-amu/vbjax:main python3 -c 'import jax; print(jax.numpy.zeros(32).device())'
+...
+gpu:0
+```
+```
 
 # JSC JUSUF
 A nice module is available to get CUDA libs
